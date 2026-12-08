@@ -1,0 +1,30 @@
+# Private cryptographic keys, certificates, and local CA state — NEVER commit!
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+*.p12
+*.pfx
+certs/
+ca/
+
+# Secrets, tokens, and environment files
+.env
+.env.*
+secrets.env
+*.token
+*.mobileconfig
+secrets/
+
+# Packet captures and generated reports
+*.pcap
+*.pcapng
+reports/
+
+# Python / macOS / editor artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/

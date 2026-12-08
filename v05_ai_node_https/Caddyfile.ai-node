@@ -1,0 +1,24 @@
+# v0.5 — Promoted Caddy HTTPS Reverse Proxy Config for CT 100 (private-ai-node)
+# Identical battle-tested pattern from CT 103, promoted to 192.0.2.20:8443.
+# Ollama stays locked to 127.0.0.1:11434 inside CT 100 while Caddy handles
+# TLS 1.2/1.3 encryption and Bearer token authentication.
+
+{
+    auto_https off
+    admin off
+}
+
+https://192.0.2.20:8443, https://private-ai-node.local:8443 {
+    tls /etc/caddy/certs/ai-server.crt /etc/caddy/certs/ai-server.key {
+        protocols tls1.2 tls1.3
+    }
+
+    @unauthorized {
+        not header Authorization "Bearer {$AI_API_TOKEN}"
+    }
+    respond @unauthorized "Unauthorized: missing or invalid Bearer token\n" 401
+
+    reverse_proxy 127.0.0.1:11434 {
+        header_up Host 127.0.0.1:11434
+    }
+}

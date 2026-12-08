@@ -1,0 +1,18 @@
+# EXAMPLE ONLY — Intentionally UNHARDENED benign sample Dockerfile
+# Run: python3 ../check_dockerfile_hygiene.py Dockerfile.unhardened
+# Every rule (SC-001 through SC-006) should fire on this file.
+
+FROM golang:1.23 AS backend
+WORKDIR /src
+COPY . .
+RUN curl -fsSL https://example.com/setup.sh | sh
+RUN curl -fsSL -o /tmp/helper.tar.gz https://example.com/helper.tar.gz
+RUN go build -o /out/ai-gateway ./cmd/gateway
+
+FROM node:22-bookworm-slim
+WORKDIR /app
+COPY --from=backend /out/ai-gateway /app/ai-gateway
+COPY package.json ./
+RUN npm install
+ENV AUTO_UPDATE=true
+CMD ["/app/ai-gateway"]
